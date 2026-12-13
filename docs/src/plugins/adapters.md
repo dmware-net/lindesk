@@ -27,7 +27,7 @@ to be told after 250 ms without input and when input resumes, and reports an int
 for as long as you keep typing or moving the pointer. It never sees what you type.
 
 The details per desktop, and the script for sway, are in
-[`adapters/README.md`](https://github.com/dipankar/lindesk/blob/main/adapters/README.md).
+[`adapters/README.md`](https://github.com/dmware-net/lindesk/blob/main/adapters/README.md).
 
 ## Three ways to write an adapter
 
@@ -116,7 +116,7 @@ zero-setup support.
 
 ## Debugging an adapter
 
-Install the [focus-logger](https://github.com/dipankar/lindesk/tree/main/examples/plugins/python/focus-logger)
+Install the [focus-logger](https://github.com/dmware-net/lindesk/tree/main/examples/plugins/python/focus-logger)
 example while you work. It logs every focus and interaction event together with the unit
 lindesk resolved it to:
 

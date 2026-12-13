@@ -30,7 +30,7 @@ remove. `omarchy update` keeps AUR packages current.
 Building from the AUR compiles for a few minutes. Without the AUR:
 
 ```bash
-git clone https://github.com/dipankar/lindesk && cd lindesk
+git clone https://github.com/dmware-net/lindesk && cd lindesk
 ./packaging/install.sh
 ```
 

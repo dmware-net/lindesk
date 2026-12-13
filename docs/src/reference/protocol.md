@@ -165,7 +165,7 @@ The schema has every field. These are the shapes you meet first:
 
 ## Annotated session: a classifier
 
-The [steam-games](https://github.com/dipankar/lindesk/tree/main/examples/plugins/python/steam-games)
+The [steam-games](https://github.com/dmware-net/lindesk/tree/main/examples/plugins/python/steam-games)
 example, as `lindesk-session` drives it. `→` is the host writing to the plugin's stdin and
 `←` is the plugin writing to stdout. These are real lines; the comments are not part of
 the protocol.

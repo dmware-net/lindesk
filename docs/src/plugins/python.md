@@ -2,7 +2,7 @@
 
 In about ten minutes we'll build **steam-games**: a classifier that marks Proton/Wine games
 as `interactive` and Steam's web helper as `background`. The finished plugin is in
-[`examples/plugins/python/steam-games`](https://github.com/dipankar/lindesk/tree/main/examples/plugins/python/steam-games).
+[`examples/plugins/python/steam-games`](https://github.com/dmware-net/lindesk/tree/main/examples/plugins/python/steam-games).
 
 You need Python 3.8 or newer. The SDK is a single file that uses only the standard
 library.
@@ -222,5 +222,5 @@ Helpers:
 * `lp.log(msg, level)`, `lp.metric(name, value, **labels)`, `lp.emit(event)` and
   `lp.samples([...])` are thread-safe.
 
-The full reference is in [`sdk/python/README.md`](https://github.com/dipankar/lindesk/blob/main/sdk/python/README.md).
+The full reference is in [`sdk/python/README.md`](https://github.com/dmware-net/lindesk/blob/main/sdk/python/README.md).
 Next: more patterns in the [cookbook](cookbook.md), or [Rust plugins](rust.md).

@@ -43,7 +43,7 @@ Code).
 * **lindesk-mcp holds no privileges.** Every change goes to a daemon over D-Bus:
   `lindesk-session` for the user scope, `lindeskd` for the system scope. The daemons enforce
   the guardrails, polkit and versioning (see the
-  [control plane](https://github.com/dipankar/lindesk/blob/main/docs/CONTROL-PLANE.md)).
+  [control plane](https://github.com/dmware-net/lindesk/blob/main/docs/CONTROL-PLANE.md)).
 * **Plan first.** `plan_change` is a dry run: risk, a diff of previous → new values, and any
   rejections. Nothing changes.
 * **Everything auto-reverts unless confirmed.** `apply_change` always sends a ttl (default
@@ -130,7 +130,7 @@ Logs go to stderr only (never stdout, which carries the stdio protocol); set the
 ## For daemon implementers
 
 The D-Bus members lindesk-mcp calls are in `lindesk-ipc` (`QoSProxy`, `BrokerProxy`) and
-[CONTROL-PLANE.md §5](https://github.com/dipankar/lindesk/blob/main/docs/CONTROL-PLANE.md):
+[CONTROL-PLANE.md §5](https://github.com/dmware-net/lindesk/blob/main/docs/CONTROL-PLANE.md):
 `PlanChange`, `ApplyChange`, `ConfirmChange`, `RevertChange`, `ListChanges`, `GetChange`,
 `ListProfiles`, `SetProfile`, `GetHardware`, `SwapReport`, `RecentEvents`, `Calibrate` (broker),
 the `ChangeEvent` signal, plus the optional broker member `CalibrateWith(options_json)`

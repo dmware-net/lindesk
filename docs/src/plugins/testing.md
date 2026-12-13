@@ -33,7 +33,7 @@ p.notify("sink.record", {"records": [...]})        # sinks: then p.result("sink.
 ```
 
 **Shell**: pipe lines through the script and grep the output. See
-[notify-on-red's `test.sh`](https://github.com/dipankar/lindesk/blob/main/examples/plugins/shell/notify-on-red/test.sh).
+[notify-on-red's `test.sh`](https://github.com/dmware-net/lindesk/blob/main/examples/plugins/shell/notify-on-red/test.sh).
 
 **Make I/O roots configurable.** If your plugin reads `/sys` or `/proc`, take the root
 from `[config]` (on-battery's `sysfs_root`) so tests can point it at a fixture directory.
@@ -82,7 +82,7 @@ fails, the report shows the last lines of the plugin's stderr and log notificati
 From Rust, the same suite is `lindesk_host::conformance::run_conformance(dir)`, which
 returns a `ConformanceReport` (`passed()`, `failures()`, `Display`). The example plugins
 use it in one integration test,
-[`examples/plugins/rust/on-battery/tests/conformance.rs`](https://github.com/dipankar/lindesk/blob/main/examples/plugins/rust/on-battery/tests/conformance.rs).
+[`examples/plugins/rust/on-battery/tests/conformance.rs`](https://github.com/dmware-net/lindesk/blob/main/examples/plugins/rust/on-battery/tests/conformance.rs).
 `ConformanceOptions::timeout_scale` relaxes the timeouts on slow CI machines.
 
 > Shell plugins: the 500 ms shutdown check is the one to watch. Each `jq`, `sed` or `rm`

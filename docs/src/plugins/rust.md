@@ -1,6 +1,6 @@
 # Rust plugins
 
-The [`lindesk-plugin`](https://github.com/dipankar/lindesk/tree/main/crates/lindesk-plugin)
+The [`lindesk-plugin`](https://github.com/dmware-net/lindesk/tree/main/crates/lindesk-plugin)
 crate is the whole runtime for an out-of-process Rust plugin. You implement the same
 traits the built-in plugins implement (from `lindesk-plugin-api`), and the SDK runs the
 stdio loop:
@@ -12,7 +12,7 @@ stdio loop:
 * clean shutdown.
 
 The running example is
-[`examples/plugins/rust/on-battery`](https://github.com/dipankar/lindesk/tree/main/examples/plugins/rust/on-battery):
+[`examples/plugins/rust/on-battery`](https://github.com/dmware-net/lindesk/tree/main/examples/plugins/rust/on-battery):
 a policy that, on battery only, makes background work yield harder and shortens
 foreground boosts.
 

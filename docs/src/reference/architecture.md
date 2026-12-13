@@ -22,7 +22,7 @@ The core package (`lindesk`) links neither DuckDB nor Vortex; see "Packages and 
 what" in docs/ARCHITECTURE.md.
 
 The source of truth for the interfaces between components is
-[docs/ARCHITECTURE.md](https://github.com/dipankar/lindesk/blob/main/docs/ARCHITECTURE.md).
+[docs/ARCHITECTURE.md](https://github.com/dmware-net/lindesk/blob/main/docs/ARCHITECTURE.md).
 The pieces most people need:
 
 * **D-Bus**: [D-Bus API](dbus.md).

@@ -1,9 +1,13 @@
 # lindesk
 
-**Your Linux desktop should never make you wait for your own computer.**
+> **macOS-style QoS for the Linux desktop: a plugin-based userspace resource governor.**
 
-[![CI](https://github.com/dipankar/lindesk/actions/workflows/ci.yml/badge.svg)](https://github.com/dipankar/lindesk/actions/workflows/ci.yml)
+Your Linux desktop should never make you wait for your own computer.
+
+[![CI](https://github.com/dmware-net/lindesk/actions/workflows/ci.yml/badge.svg)](https://github.com/dmware-net/lindesk/actions/workflows/ci.yml)
 [![License: MIT OR Apache-2.0](https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue.svg)](#license)
+![Platform: Linux](https://img.shields.io/badge/platform-linux-lightgrey.svg)
+![Rust 1.88+](https://img.shields.io/badge/rust-1.88%2B-orange.svg)
 
 You know the moment. A build is running, or a big copy, or the package manager decided now
 was a good time. You click on your browser and nothing happens. You type and the letters
@@ -27,7 +31,7 @@ with lindesk:     the same build, the same copy →  they slow down a little;
 The goal is a Linux desktop that stays as responsive under load as a Mac does. No kernel
 patch. No reboot. Any distro. Everything it changes, it undoes.
 
-> **Status: 0.2.0, early.** It runs daily on the author's GNOME/Wayland workstation; KDE,
+> **Status: 0.3.0, early.** It runs daily on the author's GNOME/Wayland workstation; KDE,
 > COSMIC, Hyprland and X11 adapters exist and are tested in isolation. It has not yet earned the
 > trust that years of deployment give tools like system76-scheduler. Don't take our word for
 > the difference it makes: [`lindesk-bench`](#measure-it-yourself) runs the same load with
@@ -66,7 +70,8 @@ makepkg -si                                # Arch, Omarchy (packaging/aur)
 ./packaging/install.sh                     # anything else, from source
 ```
 
-Packages are on the [releases page](https://github.com/dipankar/lindesk/releases). Then:
+Packages (`.deb` and `.rpm` for x86_64 and aarch64, an Arch package, and tarballs) are on the
+[releases page](https://github.com/dmware-net/lindesk/releases). Then:
 
 ```bash
 lindeskctl doctor     # what your kernel and desktop support, and the one next step
@@ -86,6 +91,21 @@ lindeskctl pause --for 10m    # put everything back, keep watching; resumes by i
 lindeskctl off                # back to the machine's own behaviour (config and history kept)
 sudo lindesk-uninstall        # restore everything lindesk ever changed, then remove it
 ```
+
+## Build from source
+
+Prerequisites: Linux, a Rust toolchain at or above the MSRV (1.88; local builds and CI pin
+1.95.0 in [`rust-toolchain.toml`](rust-toolchain.toml)).
+
+```bash
+git clone https://github.com/dmware-net/lindesk.git
+cd lindesk
+./packaging/install.sh --preflight    # only check what this machine supports
+./packaging/install.sh                # check, build, install, enable and start
+```
+
+`cargo build --release` builds the workspace without installing it. See the
+[install guide](docs/src/guide/install.md) for every option.
 
 ## How it keeps the promise
 
@@ -273,6 +293,18 @@ Documentation lives in [`docs/`](docs/src/SUMMARY.md): the user guide, the plugi
 the contracts between components ([architecture](docs/ARCHITECTURE.md),
 [control plane](docs/CONTROL-PLANE.md)).
 
+## Latency tools (0.3)
+
+Use `lindeskctl latency probe` and `latency show --json` for bounded timing history,
+`lindeskctl batch --jobs 4 jobs.json` for pressure-adaptive command admission, and
+`lindeskctl depend CLIENT_PID SERVER_PID --ttl 5s` for explicit dependency protection.
+`lindeskctl gpu PID` inspects driver-provided GPU counters;
+`lindeskctl run --slice-us 500 -- COMMAND` enables an opt-in EEVDF experiment.
+Page-in cancels further requests after focus changes or increased memory pressure.
+
+See [Latency tools and experiments](docs/src/guide/latency.md) for complete examples,
+D-Bus integration, limits, and the distinction between implemented features and research.
+
 ## Contributing
 
 Bug reports with a `lindeskctl doctor --json` attached are gold. So are bench results, good
@@ -288,15 +320,3 @@ One note on binaries: the built-in COSMIC adapter links `cosmic-protocols`, whic
 GPL-3.0-only, so a `lindesk-session` binary built with it (the default, and what the
 packages ship) is distributed under GPL-3.0. Everything else is unaffected. See
 [THIRD-PARTY.md](THIRD-PARTY.md).
-
-## Responsiveness tools (0.3)
-
-Use `lindeskctl latency probe` and `latency show --json` for bounded timing history,
-`lindeskctl batch --jobs 4 jobs.json` for pressure-adaptive command admission, and
-`lindeskctl depend CLIENT_PID SERVER_PID --ttl 5s` for explicit dependency protection.
-`lindeskctl gpu PID` inspects driver-provided GPU counters;
-`lindeskctl run --slice-us 500 -- COMMAND` enables an opt-in EEVDF experiment.
-Page-in cancels further requests after focus changes or increased memory pressure.
-
-See [Latency tools and experiments](docs/src/guide/latency.md) for complete examples,
-D-Bus integration, limits, and the distinction between implemented features and research.

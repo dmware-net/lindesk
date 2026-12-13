@@ -14,7 +14,7 @@ writing one. It takes about ten minutes, and the tutorials link back here.
 | **actuator** | `actuator.read/apply/reset` | the current value / nothing | systemd, cgroup v2, cgroup v1, per-process |
 | **sink** | `sink.record {records}`, a notification | nothing | `telemetry` (external, from lindesk-telemetry: the Vortex lake writer) |
 
-One process may serve several kinds. The [focus-logger](https://github.com/dipankar/lindesk/tree/main/examples/plugins/python/focus-logger)
+One process may serve several kinds. The [focus-logger](https://github.com/dmware-net/lindesk/tree/main/examples/plugins/python/focus-logger)
 example is both an adapter and a sink.
 
 **Built-in or external.** Built-ins are Rust types that implement the traits in

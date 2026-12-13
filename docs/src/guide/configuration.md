@@ -7,7 +7,7 @@
 
 Every key is optional; an empty (or missing) file means the defaults. Unknown keys are
 errors, which catches typos. The packaged
-[`lindesk.toml`](https://github.com/dipankar/lindesk/blob/main/packaging/config/lindesk.toml)
+[`lindesk.toml`](https://github.com/dmware-net/lindesk/blob/main/packaging/config/lindesk.toml)
 documents every key with its default.
 
 ## Commands

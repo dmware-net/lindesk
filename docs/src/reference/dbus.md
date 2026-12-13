@@ -2,7 +2,7 @@
 
 lindesk has two D-Bus services. Desktop shells, applications and `lindeskctl` use the
 session one; session agents and `lindeskctl --system` use the broker. The authoritative
-contract is [docs/ARCHITECTURE.md](https://github.com/dipankar/lindesk/blob/main/docs/ARCHITECTURE.md),
+contract is [docs/ARCHITECTURE.md](https://github.com/dmware-net/lindesk/blob/main/docs/ARCHITECTURE.md),
 and the Rust client proxies are `lindesk_ipc::QoSProxy` / `BrokerProxy` (plus the
 `…ProxyBlocking` variants).
 
@@ -51,7 +51,7 @@ Callers are identified by their bus credentials; polkit decides.
 ## Control plane (both services)
 
 Both interfaces also carry the control plane
-([CONTROL-PLANE.md §5](https://github.com/dipankar/lindesk/blob/main/docs/CONTROL-PLANE.md)):
+([CONTROL-PLANE.md §5](https://github.com/dmware-net/lindesk/blob/main/docs/CONTROL-PLANE.md)):
 on `org.lindesk.QoS1` it acts on the **user** scope (your `~/.config/lindesk/lindesk.toml`),
 on `org.lindesk.Broker1` on the **system** scope (`/etc/lindesk/lindesk.toml` and kernel
 tunables; mutating members need polkit `org.lindesk.manage` and may show an authentication

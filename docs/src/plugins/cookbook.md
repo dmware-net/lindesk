@@ -103,14 +103,14 @@ curl -s localhost:9469/metrics | grep lindesk_level
 
 It exports gauges for PSI per resource and for the level, settings applied per class, and
 event counters by kind. See the
-[example's README](https://github.com/dipankar/lindesk/tree/main/examples/plugins/python/prometheus-exporter).
+[example's README](https://github.com/dmware-net/lindesk/tree/main/examples/plugins/python/prometheus-exporter).
 To ship to an OTLP collector instead, the shape is the same: a sink subscribed to
 `pressure`, `units` and `events`, with a background thread for the network.
 
 ## A notification sink
 
 A sink is a `read` loop. This is the jq-only core of
-[notify-on-red](https://github.com/dipankar/lindesk/tree/main/examples/plugins/shell/notify-on-red):
+[notify-on-red](https://github.com/dmware-net/lindesk/tree/main/examples/plugins/shell/notify-on-red):
 
 ```sh
 #!/bin/sh

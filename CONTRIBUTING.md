@@ -60,7 +60,9 @@ git push origin main v0.2.0     # the tag starts .github/workflows/release.yml
 
 The release workflow builds x86_64 and aarch64 binaries, `.deb`/`.rpm`/Arch packages and
 tarballs, writes `SHA256SUMS`, and publishes a GitHub Release with that version's changelog
-section. Tags containing `-rc`, `-beta` or `-alpha` become pre-releases. To rehearse
+section (as a draft, for a final check before you publish it). The tag job fails if
+CHANGELOG.md has no `## [X.Y.Z]` section for that version. Tags containing `-rc`, `-beta` or
+`-alpha` become pre-releases. To rehearse
 without publishing: `gh workflow run release.yml -f dry_run=true` (creates a draft).
 
 ## Telemetry dependencies

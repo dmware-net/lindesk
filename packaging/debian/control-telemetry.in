@@ -1,7 +1,7 @@
 Package: lindesk-telemetry
 Version: @VERSION@
 Architecture: @ARCH@
-Maintainer: Dipankar Sarkar <me@dipankar.name>
+Maintainer: Dipankar Sarkar <25072+dipankar@users.noreply.github.com>
 Installed-Size: @INSTALLED_SIZE@
 Depends: lindesk (= @VERSION@)@SHLIBS_DEPENDS@
 Suggests: duckdb

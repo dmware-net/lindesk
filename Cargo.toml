@@ -8,7 +8,7 @@ edition = "2024"
 rust-version = "1.88"
 license = "MIT OR Apache-2.0"
 repository = "https://github.com/dipankar/lindesk"
-authors = ["Dipankar Sarkar <me@dipankar.name>"]
+authors = ["Dipankar Sarkar <25072+dipankar@users.noreply.github.com>"]
 description = "macOS-style QoS for the Linux desktop: a plugin-based userspace resource governor"
 
 [workspace.dependencies]

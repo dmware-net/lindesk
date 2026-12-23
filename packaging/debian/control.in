@@ -1,7 +1,7 @@
 Package: lindesk
 Version: @VERSION@
 Architecture: @ARCH@
-Maintainer: Dipankar Sarkar <me@dipankar.name>
+Maintainer: Dipankar Sarkar <25072+dipankar@users.noreply.github.com>
 Installed-Size: @INSTALLED_SIZE@
 Depends: dbus, systemd | systemd-standalone-sysusers, polkitd | policykit-1@SHLIBS_DEPENDS@
 Suggests: lindesk-telemetry

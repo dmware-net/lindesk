@@ -1,6 +1,6 @@
 Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
 Upstream-Name: lindesk
-Upstream-Contact: Dipankar Sarkar <me@dipankar.name>
+Upstream-Contact: Dipankar Sarkar <25072+dipankar@users.noreply.github.com>
 Source: https://github.com/dipankar/lindesk
 
 Files: *

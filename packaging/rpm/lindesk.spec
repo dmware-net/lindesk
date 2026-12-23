@@ -246,9 +246,9 @@ fi
 %{_tmpfilesdir}/lindesk-telemetry.conf
 
 %changelog
-* Mon Oct 05 2026 Dipankar Sarkar <me@dipankar.name> - 0.1.0-1
+* Mon Oct 05 2026 Dipankar Sarkar <25072+dipankar@users.noreply.github.com> - 0.1.0-1
 - Split telemetry (lindesk-data, the telemetry plugin, compaction timers) into
   the optional lindesk-telemetry subpackage
 
-* Sat Oct 03 2026 Dipankar Sarkar <me@dipankar.name> - 0.1.0-1
+* Sat Oct 03 2026 Dipankar Sarkar <25072+dipankar@users.noreply.github.com> - 0.1.0-1
 - Initial package

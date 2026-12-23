@@ -1,4 +1,4 @@
-# Maintainer: Dipankar Sarkar <me@dipankar.name>
+# Maintainer: Dipankar Sarkar <25072+dipankar@users.noreply.github.com>
 #
 # AUR split package: lindesk (the core: no DuckDB or Vortex) and lindesk-telemetry (the
 # telemetry lake: lindesk-data, the telemetry plugin, the compaction timers). The installed

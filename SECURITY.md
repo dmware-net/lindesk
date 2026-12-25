@@ -5,9 +5,9 @@ sysctl settings, so we take reports seriously.
 
 ## Reporting a vulnerability
 
-Please **don't open a public issue**. Use GitHub's private reporting
-("Security" → "Report a vulnerability" on this repository), or email the maintainer listed
-in `Cargo.toml`. Include what you found, how to reproduce it, and the output of
+Please **don't open a public issue**. Use GitHub's private reporting:
+**[Report a vulnerability](https://github.com/dmware-net/lindesk/security/advisories/new)**
+("Security" → "Report a vulnerability" on this repository). Include what you found, how to reproduce it, and the output of
 `lindeskctl --version`.
 
 You'll get an acknowledgement within a few days. We'll agree on a disclosure date with you

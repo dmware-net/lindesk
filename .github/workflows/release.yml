@@ -15,7 +15,7 @@ on:
         default: true
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: release-${{ github.ref }}
@@ -42,9 +42,11 @@ jobs:
         run: |
           sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL /usr/local/share/boost
           df -h /
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          persist-credentials: false
       - run: rustup toolchain install && rustup show
-      - uses: Swatinem/rust-cache@v2
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
         with:
           shared-key: release-${{ matrix.arch }}
       - name: Version must match the tag
@@ -86,7 +88,7 @@ jobs:
           tar -C stage --zstd -cf "dist/$tele.tar.zst" "$tele"
           sudo chown -R "$(id -u)" dist
           ls -l dist
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: dist-${{ matrix.arch }}
           path: |
@@ -100,9 +102,13 @@ jobs:
     name: GitHub Release
     needs: build
     runs-on: ubuntu-24.04
+    permissions:
+      contents: write
     steps:
-      - uses: actions/checkout@v5
-      - uses: actions/download-artifact@v5
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0 # v5.0.0
         with:
           path: dist
           pattern: dist-*
@@ -119,11 +125,24 @@ jobs:
           cd ..
           v=$(awk -F'"' '/^\[workspace.package\]/ {p=1} p && /^version/ {print $2; exit}' Cargo.toml)
           echo "VERSION=$v" >> "$GITHUB_ENV"
-          # This version's section of CHANGELOG.md (or Unreleased for a dry run).
-          awk -v v="$v" '
-            /^## / { on = ($0 ~ "^## \\[?" v "\\]?") || (!found && $0 ~ /^## \[?Unreleased/); if (on) found = 1; next }
-            on { print }' CHANGELOG.md > notes.md
-          test -s notes.md || echo "lindesk $v" > notes.md
+          if [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ]; then
+            # Dry run: this version's section of CHANGELOG.md, or Unreleased.
+            awk -v v="$v" '
+              /^## / { on = ($0 ~ "^## \\[?" v "\\]?") || (!found && $0 ~ /^## \[?Unreleased/); if (on) found = 1; next }
+              on { print }' CHANGELOG.md > notes.md
+            test -s notes.md || echo "lindesk $v" > notes.md
+          else
+            # Tag: exactly this version's "## [X.Y.Z]" section; fail if it is missing or empty.
+            awk -v v="$v" '
+              /^## \[/ { if (found) exit; if (index($0, "[" v "]")) { found=1; next } }
+              found && /^\[[^]]+\]: / { exit }
+              found { print }
+            ' CHANGELOG.md > notes.md
+            if ! grep -q '[^[:space:]]' notes.md; then
+              echo "::error::CHANGELOG.md has no '## [$v]' section"
+              exit 1
+            fi
+          fi
       - name: Create the release
         env:
           GH_TOKEN: ${{ github.token }}
@@ -137,5 +156,5 @@ jobs:
             pre=""
             case "$GITHUB_REF_NAME" in *-rc*|*-beta*|*-alpha*) pre="--prerelease" ;; esac
             gh release create "$GITHUB_REF_NAME" dist/* $pre --verify-tag --draft \
-              --title "lindesk $VERSION" --notes-file notes.md
+              --title "lindesk $VERSION" --notes-file notes.md --generate-notes
           fi

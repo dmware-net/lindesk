@@ -453,16 +453,25 @@ pub fn rate(bytes_per_s: u64) -> String {
 /// `512M`, `1.5G`, `64K`.
 pub fn short_bytes(n: u64) -> String {
     const K: f64 = 1024.0;
+    const UNITS: [&str; 6] = ["K", "M", "G", "T", "P", "E"];
     let f = n as f64;
-    if f >= K * K * K {
-        trim(format!("{:.1}", f / (K * K * K))) + "G"
-    } else if f >= K * K {
-        trim(format!("{:.1}", f / (K * K))) + "M"
-    } else if f >= K {
-        trim(format!("{:.1}", f / K)) + "K"
-    } else {
-        n.to_string()
+    if f < K {
+        return n.to_string();
     }
+    let mut value = f / K;
+    let mut unit = 0;
+    while value >= K && unit + 1 < UNITS.len() {
+        value /= K;
+        unit += 1;
+    }
+    let mut shown = format!("{:.1}", value);
+    // Rounding 1023.999... gives 1024.0, which belongs to the next unit.
+    while shown == "1024.0" && unit + 1 < UNITS.len() {
+        value /= K;
+        unit += 1;
+        shown = format!("{:.1}", value);
+    }
+    trim(shown) + UNITS[unit]
 }
 
 fn trim(s: String) -> String {
@@ -575,7 +584,9 @@ pub fn micros(us: u64) -> String {
     if us >= 1_000_000 {
         format!("{:.1}s", us as f64 / 1e6)
     } else if us >= 1_000 {
-        format!("{:.1}ms", us as f64 / 1e3)
+        let ms = format!("{:.1}", us as f64 / 1e3);
+        // 999_960µs rounds to 1000.0ms, which belongs in seconds.
+        if ms == "1000.0" { format!("{:.1}s", us as f64 / 1e6) } else { ms + "ms" }
     } else {
         format!("{us}µs")
     }
@@ -736,7 +747,15 @@ mod tests {
         assert_eq!(duration_ms(450), "450ms");
         assert_eq!(duration_ms(75_000), "1m15s");
         assert_eq!(duration_ms(3_720_000), "1h02m");
+        assert_eq!(short_bytes(1023), "1023");
+        assert_eq!(short_bytes(1536), "1.5K");
+        assert_eq!(short_bytes(1_048_575), "1M");
+        assert_eq!(short_bytes(1_073_741_823), "1G");
+        assert_eq!(short_bytes((1 << 40) - 1), "1T");
+        assert_eq!(short_bytes(u64::MAX), "16E");
         assert_eq!(micros(950), "950µs");
         assert_eq!(micros(1500), "1.5ms");
+        assert_eq!(micros(999_949), "999.9ms");
+        assert_eq!(micros(999_960), "1.0s");
     }
 }

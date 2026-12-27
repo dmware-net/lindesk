@@ -5,6 +5,9 @@ API version (`lindesk_plugin_api::API_VERSION`) changes only on breaking protoco
 
 ## [Unreleased]
 
+### Fixed
+- `lindeskctl` no longer prints values like `1024K` or `1000.0ms` at unit boundaries (#46).
+
 ## [0.3.0] - 2026-10-28
 
 First public GitHub release, including the locally tested 0.1.x and 0.2.0 features.

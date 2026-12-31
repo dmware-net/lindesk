@@ -196,7 +196,7 @@ impl Rates {
 
 fn pct_delta(base: Option<f64>, now: Option<f64>, floor: f64) -> Option<f64> {
     let (b, n) = (base?, now?);
-    (b > floor).then(|| (n - b) / b * 100.0)
+    (b > floor).then_some((n - b) / b * 100.0)
 }
 
 #[derive(Debug, Default)]

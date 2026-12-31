@@ -64,7 +64,7 @@ pub fn write_format_marker(root: &Path, file_mode: u32) -> io::Result<()> {
     if fs::read(&path).is_ok_and(|b| b == body) {
         return Ok(());
     }
-    let tmp = root.join(format!(".{FORMAT_MARKER}.{}.tmp", ulid::Ulid::new()));
+    let tmp = root.join(format!(".{FORMAT_MARKER}.{}.tmp", ulid::Ulid::generate()));
     {
         use std::io::Write;
         use std::os::unix::fs::OpenOptionsExt;

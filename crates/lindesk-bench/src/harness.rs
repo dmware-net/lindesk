@@ -275,7 +275,7 @@ pub fn run(args: RunArgs) -> Result<i32> {
     };
 
     let host = host_info(&base, &mi);
-    let run_id = ulid::Ulid::new().to_string();
+    let run_id = ulid::Ulid::generate().to_string();
     let short = run_id[run_id.len() - 8..].to_ascii_lowercase();
     let run_dir = ScratchDir::create(&base, &format!("run-{short}"))?;
     let started = chrono::Utc::now();

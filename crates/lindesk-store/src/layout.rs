@@ -264,7 +264,7 @@ pub fn read_dir_names(dir: &Path) -> io::Result<Vec<String>> {
 
 /// A fresh data file name, `part-<ulid>.vortex`.
 pub fn new_part_name() -> String {
-    format!("part-{}.{VORTEX_EXT}", ulid::Ulid::new())
+    format!("part-{}.{VORTEX_EXT}", ulid::Ulid::generate())
 }
 
 /// fsyncs a directory so renames and creations inside it are durable.

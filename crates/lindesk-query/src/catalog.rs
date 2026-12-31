@@ -25,7 +25,7 @@ impl Lake {
         let name = path.file_name().map(|n| n.to_string_lossy().into_owned()).unwrap_or_default();
         // DuckDB writes the database plus WAL/checkpoint side files; give it a private
         // scratch directory next to the catalog and move only the database out of it.
-        let scratch = dir.join(format!(".{name}.{}.tmp", ulid::Ulid::new()));
+        let scratch = dir.join(format!(".{name}.{}.tmp", ulid::Ulid::generate()));
         layout::create_dir_all(&scratch, 0o700)?;
         let tmp = scratch.join(&name);
         let result = (|| -> Result<(), QueryError> {

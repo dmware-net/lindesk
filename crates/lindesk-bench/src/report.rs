@@ -35,7 +35,7 @@ fn written(p: &PhaseResult) -> u64 {
 }
 
 fn rate(bytes: u64, secs: f64) -> Option<f64> {
-    (secs > 0.0).then(|| bytes as f64 / MIB as f64 / secs)
+    (secs > 0.0).then_some(bytes as f64 / MIB as f64 / secs)
 }
 
 const ROWS: &[Row] = &[
@@ -123,13 +123,13 @@ const ROWS: &[Row] = &[
         label: "Background read",
         unit: Unit::MiB,
         better: Better::Higher,
-        get: |p| p.load.config.read.then(|| p.load.window.bytes_read as f64 / MIB as f64),
+        get: |p| p.load.config.read.then_some(p.load.window.bytes_read as f64 / MIB as f64),
     },
     Row {
         label: "Background CPU work (ops)",
         unit: Unit::Giga,
         better: Better::Higher,
-        get: |p| (p.load.config.cpu > 0).then(|| p.load.window.cpu_ops as f64 / 1e9),
+        get: |p| (p.load.config.cpu > 0).then_some(p.load.window.cpu_ops as f64 / 1e9),
     },
     Row {
         // One write per 4 KiB page; a pass covers the whole region once.
@@ -137,7 +137,7 @@ const ROWS: &[Row] = &[
         unit: Unit::Count,
         better: Better::Higher,
         get: |p| {
-            (p.load.mem_peak > 0).then(|| p.load.window.mem_pages_touched as f64 * 4096.0 / p.load.mem_peak as f64)
+            (p.load.mem_peak > 0).then_some(p.load.window.mem_pages_touched as f64 * 4096.0 / p.load.mem_peak as f64)
         },
     },
 ];

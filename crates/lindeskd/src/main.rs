@@ -526,12 +526,11 @@ async fn serve(
         tracing::info!("serving {BROKER_NAME} on the system bus");
         Some(conn)
     };
-    let _ = sd_notify::notify(false, &[sd_notify::NotifyState::Ready, sd_notify::NotifyState::Status("running")]);
+    let _ = sd_notify::notify(&[sd_notify::NotifyState::Ready, sd_notify::NotifyState::Status("running")]);
 
-    let mut usec = 0u64;
-    if sd_notify::watchdog_enabled(false, &mut usec) && usec > 0 {
+    if let Some(interval) = sd_notify::watchdog_enabled().filter(|d| !d.is_zero()) {
         let h = handle.clone();
-        tokio::spawn(watchdog(h, Duration::from_micros(usec)));
+        tokio::spawn(watchdog(h, interval));
     }
 
     let mut heartbeat = tokio::time::interval(HEARTBEAT);
@@ -569,7 +568,7 @@ async fn serve(
                     if let Some(c) = &conn { dbus::send_events(c, &sessions, &json, audience).await; }
                 }
                 Some(Notification::LevelChanged(level)) => {
-                    let _ = sd_notify::notify(false, &[sd_notify::NotifyState::Status(&format!("level {level}"))]);
+                    let _ = sd_notify::notify(&[sd_notify::NotifyState::Status(&format!("level {level}"))]);
                 }
                 Some(Notification::Stopped) | None => {
                     if !stopping { tracing::error!("the engine stopped unexpectedly"); }
@@ -594,7 +593,7 @@ async fn serve(
 
 fn begin_stop(handle: &EngineHandle<broker::BrokerExt>, why: &str) {
     tracing::info!("{why}: stopping");
-    let _ = sd_notify::notify(false, &[sd_notify::NotifyState::Stopping]);
+    let _ = sd_notify::notify(&[sd_notify::NotifyState::Stopping]);
     handle.shutdown();
 }
 
@@ -613,7 +612,7 @@ async fn watchdog(handle: EngineHandle<broker::BrokerExt>, period: Duration) {
         t.tick().await;
         let stale = lindesk_core::clock::now_ms() - handle.last_alive();
         if stale < (period / 2).as_millis() as i64 {
-            let _ = sd_notify::notify(false, &[sd_notify::NotifyState::Watchdog]);
+            let _ = sd_notify::notify(&[sd_notify::NotifyState::Watchdog]);
         } else {
             tracing::warn!(
                 "engine loop unresponsive for {stale} ms while {}; not petting the watchdog",

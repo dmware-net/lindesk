@@ -238,7 +238,7 @@ impl Lake {
     }
 
     fn begin_op(&self) -> Result<Op, QueryError> {
-        let dir = self.staging().join(ulid::Ulid::new().to_string());
+        let dir = self.staging().join(ulid::Ulid::generate().to_string());
         layout::create_dir_all(&dir, self.dir_mode())?;
         Ok(Op { dir, trash: 0 })
     }

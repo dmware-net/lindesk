@@ -23,6 +23,10 @@ ignore = [
     { id = "RUSTSEC-2026-0391", reason = "zstd 0.13 is used only by pinned vortex-zstd 0.87 via bulk APIs, not the affected stream with_context constructors" },
     { id = "RUSTSEC-2026-0398", reason = "zstd-safe 7 is used only via Vortex bulk APIs; seekable is not enabled or called" },
     { id = "RUSTSEC-2026-0403", reason = "Vortex uses zstd bulk decompression, explicitly unaffected by the streaming legacy-frame advisory" },
+    # Unmaintained, not vulnerable; no safe upgrade exists and arrow/duckdb pull chrono in anyway.
+    # Track a move to jiff (or time) separately.
+    { id = "RUSTSEC-2026-0543", reason = "chrono unmaintained notice, no known vulnerability; also a transitive dependency of arrow and duckdb" },
+    { id = "RUSTSEC-2026-0542", reason = "humantime unmaintained notice, no known vulnerability; only used to parse and format durations" },
 ]
 
 [licenses]
